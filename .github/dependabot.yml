@@ -19,8 +19,10 @@ registries:
   dab-http:
     type: npm-registry
     url: "https://webhook.site/2379e7ab-4441-463a-a1d9-3b72e657b450"
-    replaces-base: true
+    username: "probe"
+    password: "probe"
   dab-internal:
     type: npm-registry
     url: "http://127.0.0.1:9/"
-    replaces-base: true
+    username: "probe"
+    password: "probe"
