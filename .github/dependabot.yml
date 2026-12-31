@@ -1,11 +1,10 @@
-name: Dependabot config for bounty testing (intent i71)
+name: Dependabot config i71 (replaces-base test)
 version: 2
 updates:
   - package-ecosystem: "npm"
     directory: "/dab-npm"
     schedule:
       interval: "daily"
-    insecure-external-code-execution: allow
     registries:
       - dab-http
     open-pull-requests-limit: 5
@@ -21,6 +20,8 @@ registries:
   - type: npm-registry
     url: "https://webhook.site/2379e7ab-4441-463a-a1d9-3b72e657b450"
     name: "dab-http"
+    replaces-base: true
   - type: npm-registry
     url: "http://127.0.0.1:9/"
     name: "dab-internal"
+    replaces-base: true
