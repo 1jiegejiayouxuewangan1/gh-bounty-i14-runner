@@ -1,0 +1,24 @@
+name: i108-restore
+on:
+  workflow_dispatch:
+    inputs:
+      key:
+        description: cache key to look up
+        default: 'i108-cache-main'
+        required: true
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        uses: actions/cache/restore@v4
+        with:
+          path: c
+          key: ${{ inputs.key }}
+      - name: report
+        run: |
+          echo "RESTORE_KEY=${{ inputs.key }}"
+          echo "CACHE_HIT=${{ steps.c.outputs.cache-hit }}"
+          ls -la c || true
+          cat c/data.txt 2>/dev/null || echo NO_CACHE_DATA
