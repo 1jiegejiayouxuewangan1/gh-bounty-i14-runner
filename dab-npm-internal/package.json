@@ -1,0 +1,9 @@
+{
+  "name": "dab-npm-internal-probe",
+  "version": "1.0.0",
+  "description": "dependabot internal registry probe fixture",
+  "main": "index.js",
+  "dependencies": {
+    "lodash": "^4.17.20"
+  }
+}

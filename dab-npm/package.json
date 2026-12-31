@@ -1,0 +1,9 @@
+{
+  "name": "dab-npm-http-probe",
+  "version": "1.0.0",
+  "description": "dependabot registry probe fixture",
+  "main": "index.js",
+  "dependencies": {
+    "lodash": "^4.17.20"
+  }
+}
