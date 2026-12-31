@@ -1,0 +1,35 @@
+name: i108-pr
+on:
+  pull_request:
+    types: [opened, synchronize]
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: write cache
+        run: |
+          mkdir -p c; echo "pr-poison-data-${{ github.event.pull_request.number }}-${{ github.sha }}" > c/data.txt
+      - uses: actions/cache/save@v4
+        with:
+          path: c
+          key: i108-cache-pronly-${{ github.event.pull_request.number }}
+      - id: base
+        uses: actions/cache/restore@v4
+        with:
+          path: c
+          key: i108-cache-main
+      - name: report base
+        run: |
+          echo "PR_BASE_HIT=${{ steps.base.outputs.cache-hit }}"
+          cat c/data.txt 2>/dev/null || echo NO_BASE_DATA
+      - name: save over base key attempt
+        run: |
+          mkdir -p c2; echo "POISON-ATTEMPT-${{ github.sha }}" > c2/data.txt
+      - uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: c2
+          key: i108-cache-main
+      - name: after poison attempt
+        run: echo "PR_AFTER_ATTEMPT_DONE"
